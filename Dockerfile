@@ -1,5 +1,5 @@
 FROM        node:20
-RUN         useradd roboshop
+RUN         useradd -d /app roboshop
 RUN         mkdir /app
 USER        roboshop
 WORKDIR     /app
