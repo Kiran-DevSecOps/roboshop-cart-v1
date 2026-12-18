@@ -53,28 +53,28 @@ jobs:
         run: echo helm upgrade -i cart . -f qa-project-values/cart.yaml
 
 
-uat-deploy:
-    needs: qa-deploy
+  uat-deploy:
+      needs: qa-deploy
+      runs-on: self-hosted
+      environment: uat
+      steps:
+        - uses: actions/checkout@v4
+          with:
+            repository: kiranpanchavati9/roboshop-helm-v1
+        - name: Get kubectl config
+          run: echo aws eks update-kubeconfig --name uat
+        - name: Helm deploy app
+          run: echo helm upgrade -i cart . -f uat-project-values/cart.yaml
+
+  prod-deploy:
+    needs: uat-deploy
     runs-on: self-hosted
-    environment: uat
+    environment: prod
     steps:
       - uses: actions/checkout@v4
         with:
           repository: kiranpanchavati9/roboshop-helm-v1
       - name: Get kubectl config
-        run: echo aws eks update-kubeconfig --name uat
+        run: echo aws eks update-kubeconfig --name prod
       - name: Helm deploy app
-        run: echo helm upgrade -i cart . -f uat-project-values/cart.yaml
-
-prod-deploy:
-  needs: uat-deploy
-  runs-on: self-hosted
-  environment: prod
-  steps:
-    - uses: actions/checkout@v4
-      with:
-        repository: kiranpanchavati9/roboshop-helm-v1
-    - name: Get kubectl config
-      run: echo aws eks update-kubeconfig --name prod
-    - name: Helm deploy app
-      run: echo helm upgrade -i cart . -f prod-project-values/cart.yaml
+        run: echo helm upgrade -i cart . -f prod-project-values/cart.yaml
