@@ -40,7 +40,7 @@ jobs:
         run: helm upgrade -i cart . -f dev-project-values/cart.yaml
 
   qa-deploy:
-    needs: docker
+    needs: dev-deploy
     runs-on: self-hosted
     environment: qa
     steps:
@@ -54,7 +54,7 @@ jobs:
 
 
 uat-deploy:
-    needs: docker
+    needs: qa-deploy
     runs-on: self-hosted
     environment: uat
     steps:
@@ -67,7 +67,7 @@ uat-deploy:
         run: echo helm upgrade -i cart . -f uat-project-values/cart.yaml
 
 prod-deploy:
-  needs: docker
+  needs: uat-deploy
   runs-on: self-hosted
   environment: prod
   steps:
