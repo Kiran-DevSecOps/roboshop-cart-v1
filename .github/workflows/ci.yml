@@ -34,7 +34,7 @@ jobs:
         with:
           repository: kiranpanchavati9/roboshop-helm-v1
       - name: Get kubectl config
-        run: aws eks update-kubeconfig --name dev
+        run: aws eks update-kubeconfig --name dev-eks
       - name: Helm deploy app
         run: helm upgrade -i cart . -f dev-project-values/cart.yaml
 
