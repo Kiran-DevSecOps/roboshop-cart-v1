@@ -21,3 +21,15 @@ jobs:
         name: Docker Build
       - run: docker push 798701233543.dkr.ecr.us-east-1.amazonaws.com/cart
         name: Docker Push
+
+  dev-deploy:
+    needs: docker
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: kiranpanchavati9/roboshop-helm-v1
+      - name: Get kubectl config
+        run: aws eks update-kubeconfig --name dev
+      - name: Helm deploy app
+        run: helm upgrade -i cart . -f dev-project-values/cart.yaml
