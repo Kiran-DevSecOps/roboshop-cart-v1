@@ -29,6 +29,7 @@ jobs:
   dev-deploy:
     needs: docker
     runs-on: self-hosted
+    environment: dev
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,4 +39,42 @@ jobs:
       - name: Helm deploy app
         run: helm upgrade -i cart . -f dev-project-values/cart.yaml
 
-##
+  qa-deploy:
+    needs: docker
+    runs-on: self-hosted
+    environment: qa
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: kiranpanchavati9/roboshop-helm-v1
+      - name: Get kubectl config
+        run: echo aws eks update-kubeconfig --name qa
+      - name: Helm deploy app
+        run: echo helm upgrade -i cart . -f qa-project-values/cart.yaml
+
+
+uat-deploy:
+    needs: docker
+    runs-on: self-hosted
+    environment: uat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: kiranpanchavati9/roboshop-helm-v1
+      - name: Get kubectl config
+        run: echo aws eks update-kubeconfig --name uat
+      - name: Helm deploy app
+        run: echo helm upgrade -i cart . -f uat-project-values/cart.yaml
+
+prod-deploy:
+  needs: docker
+  runs-on: self-hosted
+  environment: prod
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: kiranpanchavati9/roboshop-helm-v1
+    - name: Get kubectl config
+      run: echo aws eks update-kubeconfig --name prod
+    - name: Helm deploy app
+      run: echo helm upgrade -i cart . -f prod-project-values/cart.yaml
