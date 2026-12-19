@@ -7,7 +7,6 @@ on:
 
 jobs:
   ci_cd_common:
-    steps:
         uses: Kiran-DevSecOps/reusable-github-actions/.github/workflows/ci.yml@main
         with:
           component: cart
