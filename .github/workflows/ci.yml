@@ -1,14 +1,13 @@
 name: Cart CI
 
 on:
-  workflow_call:
-    inputs:
-      component:
-        required: true
-        type: string
+  push:
+    branches: ["main"]
+  workflow_dispatch:
 
 jobs:
   ci_cd_common:
+    runs-on: self-hosted
     steps:
         uses: Kiran-DevSecOps/reusable-github-actions/.github/workflows/ci.yml@main
         with:
