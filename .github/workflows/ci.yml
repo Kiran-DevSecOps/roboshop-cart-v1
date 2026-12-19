@@ -9,9 +9,8 @@ on:
 
 jobs:
   ci_cd_common:
-    runs-on: ubuntu-latest
     steps:
-      - uses: Kiran-DevSecOps/reusable-github-actions/.github/workflows/ci.yml@main
+        uses: Kiran-DevSecOps/reusable-github-actions/.github/workflows/ci.yml@main
         with:
           component: cart
           apptype: nodejs
