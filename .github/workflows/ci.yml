@@ -7,7 +7,7 @@ on:
 
 jobs:
   ci_cd_common:
-        uses: Kiran-DevSecOps/reusable-github-actions/.github/workflows/ci.yml@main
+        uses: Kiran-DevSecOps/reusable-github-actions/.github/workflows/old-ci-yml@main
         with:
           component: cart
           apptype: nodejs
