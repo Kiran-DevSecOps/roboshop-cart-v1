@@ -7,7 +7,7 @@ on:
 
 jobs:
   ci_cd_common:
-    uses: Kiran-DevSecOps/reusable-github-actions/.github/workflows/ci.yml@main
+    uses: Kiran-DevSecOps/reusable-github-actions/.github/workflows/ci-cd-direct-helm-yml@main
     with:
       component: cart
       apptype: nodejs
